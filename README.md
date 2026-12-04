@@ -10,20 +10,21 @@ Thomas Kipf, [Graph Convolutional Networks](http://tkipf.github.io/graph-convolu
 
 ## Installation
 
-```bash
-python setup.py install
-```
+Tested with Python 3.11 (TensorFlow 2.15 via `tf.compat.v1`, graph mode):
 
-## Requirements
-* tensorflow (>0.12)
-* networkx
+```bash
+uv venv --python 3.11 && uv pip install -r requirements.txt
+```
 
 ## Run the demo
 
 ```bash
-cd gcn
-python train.py
+./run.sh cora            # or citeseer / pubmed; writes metrics_<dataset>.json
+# equivalently, from the repo root:
+python -m gcn.train --dataset cora --metrics_path metrics.json
 ```
+
+Expected test accuracy (paper): Cora 81.5%, Citeseer 70.3%, Pubmed 79.0%.
 
 ## Data
 

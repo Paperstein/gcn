@@ -1,16 +1,13 @@
 from __future__ import division
 from __future__ import print_function
 
+import json
 import time
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 from gcn.utils import *
 from gcn.models import GCN, MLP
-
-# Set random seed
-seed = 123
-np.random.seed(seed)
-tf.set_random_seed(seed)
 
 # Settings
 flags = tf.app.flags
@@ -23,7 +20,13 @@ flags.DEFINE_integer('hidden1', 16, 'Number of units in hidden layer 1.')
 flags.DEFINE_float('dropout', 0.5, 'Dropout rate (1 - keep probability).')
 flags.DEFINE_float('weight_decay', 5e-4, 'Weight for L2 loss on embedding matrix.')
 flags.DEFINE_integer('early_stopping', 10, 'Tolerance for early stopping (# of epochs).')
+flags.DEFINE_string('metrics_path', '', 'If set, write test metrics JSON here.')
+flags.DEFINE_integer('seed', 123, 'Random seed.')
 flags.DEFINE_integer('max_degree', 3, 'Maximum Chebyshev polynomial degree.')
+
+# Set random seed
+np.random.seed(FLAGS.seed)
+tf.set_random_seed(FLAGS.seed)
 
 # Load data
 adj, features, y_train, y_val, y_test, train_mask, val_mask, test_mask = load_data(FLAGS.dataset)
@@ -105,3 +108,7 @@ print("Optimization Finished!")
 test_cost, test_acc, test_duration = evaluate(features, support, y_test, test_mask, placeholders)
 print("Test set results:", "cost=", "{:.5f}".format(test_cost),
       "accuracy=", "{:.5f}".format(test_acc), "time=", "{:.5f}".format(test_duration))
+
+if FLAGS.metrics_path:
+    with open(FLAGS.metrics_path, 'w') as f:
+        json.dump({'test_accuracy': float(test_acc), 'test_loss': float(test_cost)}, f)
