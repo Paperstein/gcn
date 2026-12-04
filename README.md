@@ -11,7 +11,7 @@ Thomas Kipf, [Graph Convolutional Networks](http://tkipf.github.io/graph-convolu
 ## Installation
 
 ```bash
-python setup.py install
+uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 ## Requirements
@@ -20,10 +20,13 @@ python setup.py install
 
 ## Run the demo
 
+Run from the repository root (TensorFlow 2.x is used through `tensorflow.compat.v1`):
+
 ```bash
-cd gcn
-python train.py
+.venv/bin/python -m gcn.train --dataset cora --metrics_path metrics.json
 ```
+
+`--metrics_path` writes `{"test_accuracy": ..., "test_loss": ...}`. Reference results from the paper: Cora 0.815, Citeseer 0.703, Pubmed 0.790.
 
 ## Data
 
@@ -39,7 +42,7 @@ In this example, we load citation network data (Cora, Citeseer or Pubmed). The o
 You can specify a dataset as follows:
 
 ```bash
-python train.py --dataset citeseer
+python -m gcn.train --dataset citeseer
 ```
 
 (or by editing `train.py`)

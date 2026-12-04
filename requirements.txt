@@ -1,5 +1,4 @@
-networkx==2.2
-scipy==1.1.0
-setuptools==40.6.3
-numpy==1.15.4
-tensorflow==1.15.4
+numpy>=1.26,<2
+scipy>=1.11,<1.14
+networkx>=3.0,<3.4
+tensorflow>=2.15,<2.17
